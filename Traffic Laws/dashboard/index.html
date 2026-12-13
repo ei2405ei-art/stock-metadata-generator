@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПДД РФ — подготовка к экзамену</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand__logo">ПДД</span>
+    <span class="brand__title">Подготовка к экзамену</span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab is-active" data-view="test">Тренировка</button>
+    <button class="tab" data-view="exam">Экзамен</button>
+    <button class="tab" data-view="pdd">Правила</button>
+    <button class="tab" data-view="stats">Статистика</button>
+  </nav>
+  <div class="topbar__meta" id="topMeta"></div>
+</header>
+
+<main>
+  <!-- ТРЕНИРОВКА -->
+  <section class="view is-active" id="view-test">
+    <div class="setup card" id="testSetup">
+      <h2>Настройка тренировки</h2>
+
+      <div class="setup__row">
+        <label>Категория прав</label>
+        <div class="chips" id="testCategory">
+          <button class="chip is-active" data-val="ABM">A, B, M</button>
+          <button class="chip" data-val="CD">C, D</button>
+          <button class="chip" data-val="ALL">Все</button>
+        </div>
+      </div>
+
+      <div class="setup__row">
+        <label>Источник вопросов</label>
+        <div class="chips" id="testSource">
+          <button class="chip is-active" data-val="random">Случайные 20</button>
+          <button class="chip" data-val="ticket">Билет</button>
+          <button class="chip" data-val="topic">Тема</button>
+          <button class="chip" data-val="errors">Мои ошибки</button>
+          <button class="chip" data-val="hard">Сложные</button>
+          <button class="chip" data-val="marathon">Марафон</button>
+        </div>
+        <div class="setup__selects">
+          <select id="testTicket" class="select hidden"></select>
+          <select id="testTopic" class="select hidden"></select>
+        </div>
+      </div>
+
+      <div class="setup__row">
+        <label>Режим</label>
+        <div class="chips" id="testMode">
+          <button class="chip is-active" data-val="learn">Обучение (пояснение сразу)</button>
+          <button class="chip" data-val="check">Самопроверка (без подсказок)</button>
+        </div>
+      </div>
+
+      <div class="setup__row setup__row--inline">
+        <label class="check"><input type="checkbox" id="testShuffle"> Перемешивать варианты ответов</label>
+        <label class="check"><input type="checkbox" id="testTipAlways"> Всегда показывать пункт ПДД</label>
+      </div>
+
+      <div class="setup__actions">
+        <button class="btn btn--primary" id="testStart">Начать тренировку</button>
+        <span class="hint" id="testHint"></span>
+      </div>
+    </div>
+
+    <div class="flow hidden" id="testFlow">
+      <div class="flow__head">
+        <div class="progress"><div class="progress__bar" id="testProgress"></div></div>
+        <div class="flow__meta">
+          <span id="testCounter"></span>
+          <span id="testScore"></span>
+        </div>
+      </div>
+      <div id="testQuestion"></div>
+      <div class="flow__nav">
+        <button class="btn hidden" id="testShowTip">Показать пояснение</button>
+        <button class="btn btn--primary hidden" id="testNext">Далее</button>
+        <button class="btn btn--ghost" id="testAbort">Завершить</button>
+      </div>
+    </div>
+
+    <div class="flow hidden" id="testResult"></div>
+  </section>
+
+  <!-- ЭКЗАМЕН -->
+  <section class="view" id="view-exam">
+    <div class="setup card" id="examSetup">
+      <h2>Экзамен как в ГИБДД</h2>
+      <ul class="rules">
+        <li>20 вопросов из 4 тематических блоков (по 5 в каждом), время — 20 минут.</li>
+        <li>За каждую ошибку даётся дополнительный вопрос (+1 минута) из того же блока.</li>
+        <li>Две ошибки в одном блоке или более двух ошибок всего — незачёт.</li>
+      </ul>
+      <div class="setup__row">
+        <label>Категория прав</label>
+        <div class="chips" id="examCategory">
+          <button class="chip is-active" data-val="ABM">A, B, M</button>
+          <button class="chip" data-val="CD">C, D</button>
+        </div>
+      </div>
+      <div class="setup__actions">
+        <button class="btn btn--primary" id="examStart">Начать экзамен</button>
+        <span class="hint">Таймер и блоки отображаются во время теста.</span>
+      </div>
+    </div>
+
+    <div class="flow hidden" id="examFlow">
+      <div class="flow__head">
+        <div class="exam-timer" id="examTimer">20:00</div>
+        <div class="flow__meta">
+          <span id="examBlock"></span>
+          <span id="examErrors"></span>
+        </div>
+      </div>
+      <div class="progress"><div class="progress__bar" id="examProgress"></div></div>
+      <div id="examQuestion"></div>
+      <div class="flow__nav">
+        <button class="btn btn--ghost" id="examAbort">Прервать</button>
+      </div>
+    </div>
+
+    <div class="flow hidden" id="examResult"></div>
+  </section>
+
+  <!-- ПРАВИЛА -->
+  <section class="view view--split" id="view-pdd">
+    <aside class="pdd-nav card">
+      <input class="input" id="pddSearch" type="search" placeholder="Поиск по ПДД…">
+      <div class="pdd-search-results hidden" id="pddSearchResults"></div>
+      <div class="pdd-toc" id="pddToc"></div>
+    </aside>
+    <article class="pdd-text card" id="pddText">
+      <div class="pdd-empty">Выберите раздел в списке слева или воспользуйтесь поиском.</div>
+    </article>
+  </section>
+
+  <!-- СТАТИСТИКА -->
+  <section class="view" id="view-stats">
+    <div id="statsContent"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span id="footerMeta"></span>
+  <span>Локальный офлайн-дашборд · данные: ПДД РФ (ред. 28.08.2026) и банк etspring/pdd_russia</span>
+</footer>
+
+<script src="data/questions.js"></script>
+<script src="data/pdd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
