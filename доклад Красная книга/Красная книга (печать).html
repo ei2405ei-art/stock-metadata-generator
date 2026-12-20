@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Красная книга — доклад</title>
+<style>
+  :root{
+    --ink:#2B2118;
+    --paper:#FFF9EF;
+    --red:#E63946;
+    --orange:#FF7A1A;
+    --wolf:#E4572E;
+    --water:#1FA2C4;
+    --gold:#F4A300;
+    --green:#3FA34D;
+    --shadow:rgba(43,33,24,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Segoe UI",Tahoma,Verdana,sans-serif;
+    color:var(--ink);
+    background-color:#FFF3DF;
+    background-image:radial-gradient(#F5CE8A 2.5px, transparent 2.5px);
+    background-size:30px 30px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:14px;padding:16px 16px 84px;min-height:100%;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== СЦЕНА ===== */
+  .stage{
+    position:relative;
+    width:min(100%, calc((100vh - 130px) * 16 / 9));
+    aspect-ratio:16/9;
+    container-type:inline-size;
+    background:var(--paper);
+    border:.55cqw solid var(--ink);
+    border-radius:2cqw;
+    overflow:hidden;
+    box-shadow:0 1.4cqw 3.4cqw rgba(43,33,24,.30);
+  }
+  .slide{
+    position:absolute;inset:0;
+    display:none;flex-direction:column;
+    padding:4cqw 4.8cqw;
+    font-size:1.5cqw;
+    gap:.7em;
+    overflow:hidden;
+  }
+  .slide.active{display:flex;animation:pop .32s cubic-bezier(.2,.9,.3,1.4)}
+  @keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+
+  /* ===== ДЕКОР ===== */
+  .paw{position:absolute;font-size:9em;opacity:.06;pointer-events:none;user-select:none}
+  .blob{position:absolute;border-radius:50%;pointer-events:none}
+  .paws span{position:absolute;pointer-events:none;user-select:none;opacity:.07;font-size:7em}
+
+  /* ===== ЭЛЕМЕНТЫ ТЕКСТА ===== */
+  .badge{
+    align-self:flex-start;
+    background:var(--accent,var(--red));
+    color:#fff;border:.2em solid var(--ink);
+    border-radius:99px;padding:.35em 1.1em;
+    font-size:1.15em;font-weight:800;letter-spacing:.04em;
+    box-shadow:.3em .3em 0 var(--shadow);
+  }
+  h1{font-size:4.9em;line-height:1.02;letter-spacing:-.02em}
+  h2{font-size:3.05em;line-height:1.08;letter-spacing:-.01em}
+  .accent{color:var(--accent,var(--red))}
+  .lead{font-size:1.7em;font-weight:600;line-height:1.3}
+  p{font-size:1.02em;line-height:1.45}
+  .muted{opacity:.75;font-size:.92em}
+  .cap{font-size:.95em;font-weight:700;opacity:.7;text-align:center}
+
+  /* ===== КАРТОЧКИ ===== */
+  .card{
+    background:#fff;border:.22em solid var(--ink);
+    border-radius:1.1em;padding:1em 1.2em;
+    box-shadow:.45em .45em 0 var(--shadow);
+    display:flex;flex-direction:column;gap:.4em;justify-content:center;
+  }
+  .card h3{font-size:1.42em;display:flex;align-items:center;gap:.45em}
+  .row{display:flex;gap:2em;flex:1;min-height:0;align-items:stretch}
+  .col{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.9em;min-width:0}
+  .shot{
+    border:.22em solid var(--ink);border-radius:1.1em;
+    box-shadow:.45em .45em 0 var(--shadow);
+    background:#fff;overflow:hidden;
+  }
+  .shot img{display:block;width:100%;height:100%;object-fit:cover}
+  .shot.fit{display:flex;align-items:center;justify-content:center;padding:.7em;background:#fff}
+  .shot.fit img{object-fit:contain;height:auto;max-height:100%}
+
+  /* ===== ЦИФРЫ-ФАКТЫ ===== */
+  .facts{display:flex;gap:.75em;flex-wrap:wrap}
+  .fact{
+    background:var(--accent,var(--red));color:#fff;
+    border:.2em solid var(--ink);border-radius:.9em;
+    padding:.45em .85em;text-align:center;font-weight:700;
+    box-shadow:.3em .3em 0 var(--shadow);line-height:1.15;
+  }
+  .fact b{display:block;font-size:1.8em;font-weight:900}
+  .fact span{font-size:.88em;font-weight:600;opacity:.95}
+
+  /* ===== ОГЛАВЛЕНИЕ ===== */
+  .menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1em}
+  .menu .card{cursor:pointer;flex-direction:row;align-items:center;gap:.7em;font-size:1.2em;font-weight:800;transition:.15s;min-width:0;padding:.9em 1em}
+  .menu .card > span{min-width:0;overflow-wrap:anywhere;line-height:1.15}
+  .menu .card:hover{transform:translate(-.15em,-.15em);box-shadow:.6em .6em 0 var(--shadow);background:#FFFDF6}
+  .menu .card:active{transform:translate(.15em,.15em);box-shadow:.2em .2em 0 var(--shadow)}
+  .menu .emoji{font-size:1.7em;flex:none}
+  .menu .card small{display:block;font-size:.58em;font-weight:600;opacity:.65}
+
+  /* ===== ПОДСКАЗКА ===== */
+  .hint{font-size:1em;font-weight:700;opacity:.6}
+  .emo{height:1em;width:auto;vertical-align:-.15em}
+  .badge .emo{height:.95em}
+  .author{gap:.2em;padding:.75em 1.05em;background:#FFFDF6}
+  .author p{font-size:.92em;line-height:1.35}
+
+  /* ===== ПАНЕЛЬ УПРАВЛЕНИЯ ===== */
+  .ui{
+    position:fixed;left:0;right:0;bottom:14px;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    z-index:50;pointer-events:none;
+  }
+  .ui > *{pointer-events:auto}
+  .ui button{
+    font:inherit;font-weight:800;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:.22em solid var(--ink);border-radius:99px;
+    box-shadow:.25em .25em 0 var(--shadow);
+    padding:.5em .95em;font-size:15px;
+    transition:.12s;
+  }
+  .ui button:hover{background:var(--gold);color:#fff}
+  .ui button:active{transform:translate(.15em,.15em);box-shadow:.1em .1em 0 var(--shadow)}
+  .dots{display:flex;gap:7px;background:#fff;border:.22em solid var(--ink);border-radius:99px;padding:.55em .8em;box-shadow:.25em .25em 0 var(--shadow)}
+  .dots i{width:11px;height:11px;border-radius:50%;background:#E7D9C4;cursor:pointer;transition:.15s;border:1.5px solid var(--ink)}
+  .dots i.on{background:var(--red);transform:scale(1.25)}
+  .counter{font-weight:900;font-size:14px;background:var(--ink);color:#fff;border-radius:99px;padding:.5em .8em;letter-spacing:.06em}
+
+  /* ===== ПЕЧАТЬ ===== */
+  @media print{
+    body{display:block;background:#fff;padding:0}
+    .ui{display:none}
+    .stage{width:100%;height:auto;overflow:visible;border:none;box-shadow:none;border-radius:0;aspect-ratio:auto}
+    .slide{display:flex !important;position:relative;inset:auto;aspect-ratio:auto;height:100vh;min-height:100vh;animation:none !important;opacity:1 !important;transform:none !important;break-after:page;page-break-after:always}
+    .slide:last-child{break-after:auto;page-break-after:auto}
+    /* рамка обтягивает картинку — без белых полос внутри */
+    .shot.fit{flex:0 0 auto !important;padding:.55em}
+    .shot.fit img{height:auto;max-height:none;width:100%;object-fit:contain}
+    /* подсказка про листание не нужна на бумаге */
+    .hint{display:none}
+    /* текстовые колонки тянутся до низа страницы — поля одинаковые */
+    .col > .card{flex:1}
+    /* слайд 5: инфографика не должна прижимать колонки к верху */
+    .slide:nth-of-type(5) .row{align-items:stretch !important}
+    @page{size:A4 landscape;margin:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+
+  <!-- 1. ТИТУЛ -->
+  <section class="slide" style="--accent:var(--red)">
+    <div class="row" style="align-items:center">
+      <div class="col" style="gap:.5em">
+        <span class="badge">📕 Доклад</span>
+        <h1>Красная<br><span class="accent">книга</span></h1>
+        <p class="lead">Редкие и исчезающие животные, которым нужна наша помощь</p>
+        <div class="facts">
+          <div class="fact"><b>4</b><span>зверя в докладе</span></div>
+          <div class="fact" style="--accent:var(--water)"><b>12</b><span>слайдов</span></div>
+        </div>
+        <div class="card author">
+          <p><b>Автор доклада:</b> Ольга Филинова, 3Г класс</p>
+          <p>Нахабинская гимназия №4 имени Героя Российской Федерации А.В. Водопьянова</p>
+          <p><b>Учитель:</b> Тетёрко Надежда Ривовна</p>
+        </div>
+        <p class="hint">▶ Листай стрелками ← → или кнопкой внизу</p>
+      </div>
+      <div class="col" style="flex:1.15">
+        <div class="shot" style="flex:1"><img src="assets/intro.jpg" alt="Красная книга"></div>
+      </div>
+    </div>
+    <div class="paws"><span style="left:46%;top:6%">🐾</span></div>
+  </section>
+
+  <!-- 2. ВСТУПЛЕНИЕ -->
+  <section class="slide" style="--accent:var(--green)">
+    <span class="badge">Вступление</span>
+    <h2>Что такое <span class="accent">Красная книга</span></h2>
+    <p class="lead">В красную книгу занесены исчезающие виды растений и животных.</p>
+    <div class="row">
+      <div class="col">
+        <div class="card">
+          <h3>📖 Зачем её составляют?</h3>
+          <p>Красная книга — список редких видов, которым грозит исчезновение. Попасть в неё значит, что таких животных или растений становится всё меньше, и без помощи людей им не обойтись.</p>
+        </div>
+        <div class="card">
+          <h3>🐾 Кто внутри?</h3>
+          <p>В этом докладе — четыре зверя из Красной книги России. Нажми на карточку, чтобы сразу перейти к животному.</p>
+        </div>
+      </div>
+      <div class="col menu">
+        <div class="card" data-goto="2"><span class="emoji">🐅</span><span>Амурский тигр<small>слайд 3</small></span></div>
+        <div class="card" data-goto="5"><span class="emoji">🐺</span><span>Красный волк<small>слайд 6</small></span></div>
+        <div class="card" data-goto="6"><span class="emoji"><img class="emo" src="assets/icon-desman.svg" alt=""></span><span>Русская выхухоль<small>слайд 7</small></span></div>
+        <div class="card" data-goto="9"><span class="emoji">🐆</span><span>Дальневосточный леопард<small>слайд 10</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ТИГР: ШУБА -->
+  <section class="slide" style="--accent:var(--orange)">
+    <span class="badge">🐅 Амурский тигр</span>
+    <h2>Настоящая <span class="accent">шуба</span> для сибирских морозов</h2>
+    <div class="row">
+      <div class="col" style="flex:1.15">
+        <div class="shot fit" style="flex:1"><img src="assets/art-tiger.svg" alt="Тигр и термометр"></div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <p>Амурский тигр — единственный подвид тигров, который научился носить настоящую «шубу». Его шерсть гуще и длиннее, чем у сородичей из тёплых краёв.</p>
+          <p>Длинные шерстинки внутри заполнены воздухом — получается эффект термоса: тело не замерзает даже при сибирских морозах.</p>
+          <p>Светлый, почти песочный окрас зимой работает как защита: тигр растворяется на фоне сугробов и берёз.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>−40 °C</b><span>выдерживает морозы</span></div>
+          <div class="fact" style="--accent:var(--green)"><b>1 из 9</b><span>подвидов носит «шубу»</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ТИГР: ПОЛОСЫ -->
+  <section class="slide" style="--accent:var(--orange)">
+    <span class="badge">🐅 Амурский тигр</span>
+    <h2>Полосы — это <span class="accent">не только окрас</span></h2>
+    <div class="row">
+      <div class="col">
+        <div class="shot" style="flex:1"><img src="assets/image2.jpg" alt="Амурский тигр зимой"></div>
+        <p class="cap">Амурский тигр зимой</p>
+      </div>
+      <div class="col">
+        <div class="card">
+          <p>Полосатый узор тигра начинается не на шерсти, а <b>на коже</b>: если бы тигра побрить, полосы всё равно были бы видны.</p>
+          <p>Более того, двух тигров с одинаковым узором не существует — у каждого он уникален, так же, как отпечатки пальцев у человека.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>1 из 1</b><span>такого рисунка больше ни у кого</span></div>
+          <div class="fact" style="--accent:var(--water)"><b>Кожа</b><span>где начинается узор</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ТИГР: ИНФОГРАФИКА -->
+  <section class="slide" style="--accent:var(--orange)">
+    <span class="badge">🐅 Амурский тигр</span>
+    <h2>Почему <span class="accent">даже на лысине</span> видны полосы</h2>
+    <div class="row" style="align-items:center">
+      <div class="col" style="flex:2.1">
+        <div class="shot fit" style="flex:1"><img src="assets/image3.jpg" alt="Инфографика: полосы тигра"></div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h3>🔎 Проверь сам</h3>
+          <p>Полосы проходят через кожу, мышцы и даже внутренние органы тигра. Поэтому узор виден даже там, где нет шерсти.</p>
+        </div>
+        <p class="cap">Полосы проходят через всю кожу тигра</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. КРАСНЫЙ ВОЛК -->
+  <section class="slide" style="--accent:var(--wolf)">
+    <span class="badge">🐺 Красный волк</span>
+    <h2>Красный волк</h2>
+    <div class="row">
+      <div class="col" style="flex:1.1">
+        <div class="shot" style="flex:1"><img src="assets/image4.jpg" alt="Красный волк"></div>
+        <p class="cap">Красный волк, он же горный волк</p>
+      </div>
+      <div class="col">
+        <div class="card">
+          <p>У него очень стройное тело и яркая красная шубка. Глаза обычно карие или янтарные, рост около 55–60 см.</p>
+          <p>Шкура окрашена в красно-оранжевый цвет, хвост обычно темнее, а кончик хвоста часто чёрный.</p>
+          <p>Это <b>стайное</b> животное: ему очень важно жить в стае. Самка рожает от 4 до 7 детёнышей. Шкура очень красивая — и именно поэтому красные волки становятся жертвой браконьеров.</p>
+        </div>
+        <div class="facts" style="gap:.55em;font-size:.92em">
+          <div class="fact"><b>55–60</b><span>см роста</span></div>
+          <div class="fact" style="--accent:var(--gold)"><b>4–7</b><span>детёнышей в помёте</span></div>
+          <div class="fact" style="--accent:var(--green)"><b>Стая</b><span>семейная жизнь</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ВЫХУХОЛЬ: КТО ЭТО -->
+  <section class="slide" style="--accent:var(--water)">
+    <span class="badge"><img class="emo" src="assets/icon-desman.svg" alt=""> Русская выхухоль</span>
+    <h2>Кто такая <span class="accent">выхухоль?</span></h2>
+    <div class="row">
+      <div class="col" style="flex:1.25">
+        <div class="shot fit" style="flex:1"><img src="assets/image5.jpg" alt="Инфографика: русская выхухоль"></div>
+        <p class="cap">Русская выхухоль</p>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h3>🐭 Малыш с длинным хоботком</h3>
+          <p>Это небольшое млекопитающее. По размеру её можно сравнить с крупной крысой. Длинный хоботок-нос помогает ей искать еду в воде, а длинный гладкий хвост — плавать.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>18–22</b><span>см — длина тела</span></div>
+          <div class="fact" style="--accent:var(--green)"><b>17–20</b><span>см — длина хвоста</span></div>
+          <div class="fact" style="--accent:var(--gold)"><b>400–520</b><span>г — масса тела</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ВЫХУХОЛЬ: СУПЕРСПОСОБНОСТИ -->
+  <section class="slide" style="--accent:var(--water)">
+    <span class="badge"><img class="emo" src="assets/icon-desman.svg" alt=""> Русская выхухоль</span>
+    <h2>Её <span class="accent">суперспособности</span></h2>
+    <div class="row" style="gap:1.4em">
+      <div class="col card">
+        <h3>👃 Обоняние вместо зрения</h3>
+        <p>Глаза у неё очень маленькие, вокруг глаз — белая шерсть, которую некоторые принимают за глаза. Видит она чуть лучше крота, но зрение заменяют обоняние и слух: она слышит малейший всплеск воды, а громкие звуки и голоса людей не слышит.</p>
+      </div>
+      <div class="col card">
+        <h3>✋ Усы-помощники</h3>
+        <p>По бокам от хобота растут усы — это очень чувствительный орган. Они умеют различать, съедобен ли жук или червяк.</p>
+      </div>
+      <div class="col card">
+        <h3>💧 Тропка домой</h3>
+        <p>Чтобы найти дорогу домой, выхухоль помечает путь веществом мускусной железы. Пахнет оно «ночной лавандой». Раньше этим запахом пропитывали бельё для свежести и чтобы отпугивать моль.</p>
+      </div>
+    </div>
+    <div class="facts" style="justify-content:center">
+      <div class="fact"><b>Слух</b><span>слышит всплеск воды</span></div>
+      <div class="fact" style="--accent:var(--green)"><b>Ночная лаванда</b><span>запах тропки</span></div>
+    </div>
+  </section>
+
+  <!-- 9. ВЫХУХОЛЬ: ИНТЕРЕСНЫЕ ФАКТЫ -->
+  <section class="slide" style="--accent:var(--water)">
+    <span class="badge"><img class="emo" src="assets/icon-desman.svg" alt=""> Русская выхухоль</span>
+    <h2>Интересные <span class="accent">факты</span></h2>
+    <div class="row" style="gap:1.6em">
+      <div class="col" style="flex:1.05">
+        <div class="shot fit" style="flex:1;background:#EAF8FD"><img src="assets/art-desman.svg" alt="Выхухоль в воде"></div>
+        <p class="cap">Выхухоль — ловкий пловец</p>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h3>🐄 Самый опасный враг — корова</h3>
+          <p>До человека самым опасным врагом выхухоли была корова. Зверьки, видя корову, прятались в свои норы, а коровы наступали на эти норы-домики и затаптывали их вместе с хозяевами.</p>
+        </div>
+        <div class="card">
+          <h3>🌿 Название от «хухать»</h3>
+          <p>Со старорусского «хухать» означает «вонять». Отсюда и пошло название животного — выхухоль.</p>
+        </div>
+      </div>
+    </div>
+    <div class="facts" style="justify-content:center">
+      <div class="fact"><b>Нора-домик</b><span>убежище выхухоли</span></div>
+      <div class="fact" style="--accent:var(--gold)"><b>Мускус</b><span>душистая метка на тропке</span></div>
+    </div>
+  </section>
+
+  <!-- 10. ЛЕОПАРД -->
+  <section class="slide" style="--accent:var(--gold)">
+    <span class="badge">🐆 Дальневосточный леопард</span>
+    <h2>Самая <span class="accent">редкая</span> крупная кошка</h2>
+    <div class="row">
+      <div class="col">
+        <div class="shot" style="flex:1"><img src="assets/image6.jpg" alt="Дальневосточный леопард на дереве"></div>
+        <p class="cap">Леопард легко лазает по деревьям</p>
+      </div>
+      <div class="col">
+        <div class="card">
+          <p>Дальневосточный леопард — самая редкая крупная кошка в мире. В России он встречается в Приморском крае.</p>
+          <p>Это гибкая кошка с крупной круглой головой и очень сильными лапами. У неё пятнистый, кольцевой рисунок шкуры и серо-голубые глаза.</p>
+          <p><b>Главная опасность</b> — потеря мест обитания и браконьерство.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>&lt;100</b><span>особей в Приморье</span></div>
+          <div class="fact" style="--accent:var(--red)"><b>10–12</b><span>животных в Китае</span></div>
+          <div class="fact" style="--accent:var(--green)"><b>Одиночка</b><span>предпочитает жить одному</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. ЛЕОПАРД: СЕМЬЯ -->
+  <section class="slide" style="--accent:var(--gold)">
+    <span class="badge">🐆 Дальневосточный леопард</span>
+    <h2>Охота и <span class="accent">семья</span></h2>
+    <div class="row">
+      <div class="col">
+        <div class="shot" style="flex:1"><img src="assets/image7.jpg" alt="Леопард с котёнком"></div>
+        <p class="cap">Котята рождаются слепыми, как у домашней кошки</p>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h3>🦌 На что охотится?</h3>
+          <p>В основном на парнокопытных: косулю, кабана, пятнистого оленя. В голодное время может поймать зайца, енота, рябчика и даже пообедать насекомыми.</p>
+        </div>
+        <div class="card">
+          <h3>👶 Как размножается?</h3>
+          <p>Очень медленно. У одной мамы раз в три года появляется по одному, редко два котёнка. Они рождаются слепыми, как обычные котята домашней кошки.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>1 раз</b><span>в 3 года — появляется потомство</span></div>
+          <div class="fact" style="--accent:var(--red)"><b>Слепыми</b><span>рождаются котята</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. ФИНАЛ -->
+  <section class="slide" style="--accent:var(--green)">
+    <div class="row" style="align-items:center;gap:2em">
+      <div class="col" style="flex:1.1">
+        <span class="badge">🎉 Финал</span>
+        <h2>Спасибо за <span class="accent">внимание!</span></h2>
+        <div class="card">
+          <h3>💚 Как помочь?</h3>
+          <p>🌿 Не мусорить в лесу и у рек<br>
+             🐾 Не разорять норы и гнёзда<br>
+             👗 Не покупать изделия из шкур<br>
+             📢 Рассказать другим о Красной книге</p>
+        </div>
+        <p class="muted" style="text-align:center">Доклад подготовила Ольга Филинова, 3Г класс</p>
+      </div>
+      <div class="col" style="flex:1.3">
+        <div class="shot fit" style="flex:1"><img src="assets/art-finale.svg" alt="Четверо зверей машут лапами"></div>
+        <p class="cap">Тигр, красный волк, выхухоль и леопард</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ПАНЕЛЬ УПРАВЛЕНИЯ -->
+<div class="ui">
+  <button id="prev" title="Назад (←)">◀</button>
+  <div class="dots" id="dots"></div>
+  <span class="counter" id="counter">1 / 12</span>
+  <button id="next" title="Вперёд (→)">▶</button>
+  <button id="fs" title="Полный экран (F)">⛶</button>
+  <button id="prn" title="Печать / PDF (P)">🖨</button>
+</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const dotsBox = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+  let cur = 0;
+
+  slides.forEach((s, i) => {
+    const d = document.createElement('i');
+    d.title = 'Слайд ' + (i + 1);
+    d.onclick = () => go(i);
+    dotsBox.appendChild(d);
+  });
+  const dots = [...dotsBox.children];
+
+  function go(i){
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+    dots.forEach((d, k) => d.classList.toggle('on', k === cur));
+    counter.textContent = (cur + 1) + ' / ' + slides.length;
+    history.replaceState(null, '', '#' + (cur + 1));
+  }
+
+  document.getElementById('next').onclick = () => go(cur + 1);
+  document.getElementById('prev').onclick = () => go(cur - 1);
+  document.getElementById('prn').onclick = () => window.print();
+  document.getElementById('fs').onclick = toggleFS;
+
+  function toggleFS(){
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key.toLowerCase() === 'f') toggleFS();
+    else if (e.key.toLowerCase() === 'p') window.print();
+  });
+
+  // клик по слайду — вперёд, по карточке оглавления — переход к животному
+  document.getElementById('stage').addEventListener('click', e => {
+    const card = e.target.closest('[data-goto]');
+    if (card) { go(+card.dataset.goto); return; }
+    if (e.target.closest('button,a')) return;
+    go(cur + 1);
+  });
+
+  // свайпы на тач-экранах
+  let x0 = null;
+  const stage = document.getElementById('stage');
+  stage.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
+  stage.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) go(dx < 0 ? cur + 1 : cur - 1);
+    x0 = null;
+  }, {passive:true});
+
+  go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>

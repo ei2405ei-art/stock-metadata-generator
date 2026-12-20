@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="1000" height="340" role="img" aria-label="Четверо зверей из Красной книги машут лапами: тигр, красный волк, леопард и выхухоль">
+
+  <!-- КОНФЕТТИ -->
+  <g stroke="none">
+    <rect x="60" y="30" width="16" height="26" rx="4" fill="#E63946" transform="rotate(-20 68 43)"/>
+    <rect x="230" y="70" width="14" height="24" rx="4" fill="#2AA9C4" transform="rotate(35 237 82)"/>
+    <rect x="470" y="26" width="16" height="26" rx="4" fill="#F4A300" transform="rotate(15 478 39)"/>
+    <rect x="700" y="66" width="14" height="24" rx="4" fill="#43AA5A" transform="rotate(-35 707 78)"/>
+    <rect x="930" y="34" width="16" height="26" rx="4" fill="#E63946" transform="rotate(25 938 47)"/>
+    <circle cx="150" cy="110" r="9" fill="#F4A300"/>
+    <circle cx="330" cy="46" r="8" fill="#43AA5A"/>
+    <circle cx="560" cy="96" r="9" fill="#E63946"/>
+    <circle cx="820" cy="36" r="8" fill="#2AA9C4"/>
+    <circle cx="960" cy="120" r="9" fill="#F4A300"/>
+    <circle cx="30" cy="180" r="8" fill="#2AA9C4"/>
+  </g>
+  <g fill="#FFD34E" stroke="#E8A800" stroke-width="3">
+    <path d="M400 60 L407 78 L426 78 L411 89 L417 108 L400 96 L383 108 L389 89 L374 78 L393 78 Z"/>
+    <path d="M880 100 L887 118 L906 118 L891 129 L897 148 L880 136 L863 148 L869 129 L854 118 L873 118 Z"/>
+    <path d="M100 60 L107 78 L126 78 L111 89 L117 108 L100 96 L83 108 L89 89 L74 78 L93 78 Z"/>
+  </g>
+
+  <!-- ===== ТИГР ===== -->
+  <g stroke="#2B2118" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="150" cy="126" r="42" fill="#FF9A3C"/>
+    <circle cx="150" cy="128" r="22" fill="#FFD3B8" stroke-width="6"/>
+    <circle cx="90" cy="176" r="42" fill="#FF9A3C"/>
+    <circle cx="210" cy="176" r="42" fill="#FF9A3C"/>
+    <circle cx="90" cy="178" r="22" fill="#FFD3B8" stroke-width="6"/>
+    <circle cx="210" cy="178" r="22" fill="#FFD3B8" stroke-width="6"/>
+    <circle cx="150" cy="188" r="98" fill="#FF9A3C"/>
+    <g fill="#2B2118" stroke="none">
+      <path d="M150 96 C 143 116 143 134 150 152 C 157 134 157 116 150 96 Z"/>
+      <path d="M112 104 C 104 120 100 138 104 154 C 116 140 120 124 112 104 Z"/>
+      <path d="M188 104 C 196 120 200 138 196 154 C 184 140 180 124 188 104 Z"/>
+      <path d="M70 184 C 86 180 100 184 110 192 C 94 202 80 202 70 184 Z"/>
+      <path d="M230 184 C 214 180 200 184 190 192 C 206 202 220 202 230 184 Z"/>
+    </g>
+    <circle cx="116" cy="184" r="14" fill="#241A12" stroke="none"/>
+    <circle cx="184" cy="184" r="14" fill="#241A12" stroke="none"/>
+    <circle cx="121" cy="179" r="5" fill="#FFFFFF" stroke="none"/>
+    <circle cx="189" cy="179" r="5" fill="#FFFFFF" stroke="none"/>
+    <ellipse cx="130" cy="234" rx="36" ry="28" fill="#FFF1DC"/>
+    <ellipse cx="170" cy="234" rx="36" ry="28" fill="#FFF1DC"/>
+    <path d="M138 212 C 147 201 158 201 166 212 C 160 226 155 231 152 233 C 149 231 144 226 138 212 Z" fill="#2B2118" stroke-width="6"/>
+    <path d="M152 233 L152 245" fill="none" stroke-width="6"/>
+    <path d="M152 245 C 145 259 130 262 120 254" fill="none" stroke-width="6"/>
+    <path d="M152 245 C 159 259 174 262 184 254" fill="none" stroke-width="6"/>
+  </g>
+
+  <!-- ===== КРАСНЫЙ ВОЛК ===== -->
+  <g stroke="#2B2118" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M336 122 L344 44 L404 104 Z" fill="#E2622F"/>
+    <path d="M444 122 L436 44 L376 104 Z" fill="#E2622F"/>
+    <path d="M348 112 L352 72 L388 104 Z" fill="#F6B48C" stroke-width="5"/>
+    <path d="M432 112 L428 72 L392 104 Z" fill="#F6B48C" stroke-width="5"/>
+    <ellipse cx="390" cy="188" rx="94" ry="86" fill="#E2622F"/>
+    <g fill="#C24E22" stroke="none">
+      <path d="M330 132 C 348 126 364 128 374 138 C 356 150 340 148 330 132 Z"/>
+      <path d="M450 132 C 432 126 416 128 406 138 C 424 150 440 148 450 132 Z"/>
+    </g>
+    <ellipse cx="390" cy="222" rx="56" ry="44" fill="#FFE3CC" stroke-width="6"/>
+    <ellipse cx="390" cy="200" rx="17" ry="13" fill="#2B2118" stroke="none"/>
+    <path d="M390 213 L390 228" fill="none" stroke-width="6"/>
+    <path d="M390 228 C 382 244 366 248 356 240" fill="none" stroke-width="6"/>
+    <path d="M390 228 C 398 244 414 248 424 240" fill="none" stroke-width="6"/>
+    <circle cx="354" cy="170" r="13" fill="#241A12" stroke="none"/>
+    <circle cx="426" cy="170" r="13" fill="#241A12" stroke="none"/>
+    <circle cx="358" cy="165" r="5" fill="#FFFFFF" stroke="none"/>
+    <circle cx="430" cy="165" r="5" fill="#FFFFFF" stroke="none"/>
+    <g stroke-width="5" fill="none">
+      <path d="M344 214 C 318 210 298 214 282 224"/>
+      <path d="M436 214 C 462 210 482 214 498 224"/>
+    </g>
+  </g>
+
+  <!-- ===== ЛЕОПАРД ===== -->
+  <g stroke="#2B2118" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="574" cy="152" r="38" fill="#F4A300"/>
+    <circle cx="686" cy="152" r="38" fill="#F4A300"/>
+    <circle cx="574" cy="154" r="19" fill="#FFD9A0" stroke-width="5"/>
+    <circle cx="686" cy="154" r="19" fill="#FFD9A0" stroke-width="5"/>
+    <circle cx="630" cy="188" r="96" fill="#F4A300"/>
+    <g fill="#2B2118" stroke="none">
+      <ellipse cx="596" cy="128" rx="13" ry="11"/>
+      <ellipse cx="662" cy="124" rx="15" ry="12"/>
+      <ellipse cx="630" cy="106" rx="11" ry="10"/>
+      <ellipse cx="560" cy="184" rx="12" ry="14"/>
+      <ellipse cx="700" cy="184" rx="12" ry="14"/>
+      <ellipse cx="574" cy="238" rx="10" ry="9"/>
+      <ellipse cx="686" cy="238" rx="10" ry="9"/>
+    </g>
+    <circle cx="598" cy="176" r="14" fill="#241A12" stroke="none"/>
+    <circle cx="662" cy="176" r="14" fill="#241A12" stroke="none"/>
+    <circle cx="603" cy="171" r="5" fill="#FFFFFF" stroke="none"/>
+    <circle cx="667" cy="171" r="5" fill="#FFFFFF" stroke="none"/>
+    <ellipse cx="614" cy="232" rx="36" ry="28" fill="#FFF6E6"/>
+    <ellipse cx="646" cy="232" rx="36" ry="28" fill="#FFF6E6"/>
+    <path d="M621 211 C 629 201 639 201 647 211 C 642 224 637 229 634 231 C 631 229 626 224 621 211 Z" fill="#2B2118" stroke-width="6"/>
+    <path d="M634 231 L634 243" fill="none" stroke-width="6"/>
+    <path d="M634 243 C 627 257 612 260 602 252" fill="none" stroke-width="6"/>
+    <path d="M634 243 C 641 257 656 260 666 252" fill="none" stroke-width="6"/>
+    <g stroke-width="5" fill="none">
+      <path d="M586 224 C 560 220 540 224 524 234"/>
+      <path d="M674 224 C 700 220 720 224 736 234"/>
+    </g>
+  </g>
+
+  <!-- ===== ВЫХУХОЛЬ ===== -->
+  <g transform="translate(34,0)" stroke="#2B2118" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="866" cy="140" rx="24" ry="20" fill="#8A6A4A" stroke-width="6"/>
+    <ellipse cx="866" cy="142" rx="11" ry="9" fill="#5E4630" stroke="none"/>
+    <ellipse cx="860" cy="190" rx="88" ry="76" fill="#9C7B57"/>
+    <g transform="rotate(8 810 216)">
+      <rect x="732" y="196" width="118" height="40" rx="20" fill="#8A6A4A"/>
+      <circle cx="746" cy="216" r="14" fill="#2B2118" stroke-width="6"/>
+    </g>
+    <circle cx="884" cy="172" r="14" fill="#241A12" stroke="none"/>
+    <circle cx="889" cy="167" r="5" fill="#FFFFFF" stroke="none"/>
+    <path d="M826 234 C 846 246 866 246 884 238" fill="none" stroke-width="6"/>
+    <g stroke="#3A2A1B" stroke-width="5" fill="none">
+      <path d="M786 238 C 760 250 742 264 730 282"/>
+      <path d="M790 248 C 768 268 754 286 748 306"/>
+      <path d="M792 224 C 768 216 750 210 734 208"/>
+    </g>
+  </g>
+
+  <!-- ВОЛНЫ ПОД ЗВЕРЯМИ -->
+  <path d="M40 316 Q140 300 240 316 T440 316 T640 316 T840 316 T1040 316 L1040 340 L40 340 Z" fill="#66C7E4" opacity="0.55"/>
+</svg>

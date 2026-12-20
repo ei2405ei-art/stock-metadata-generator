@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Русская выхухоль плывёт в воде среди камышей">
+  <!-- НЕБО -->
+  <rect width="800" height="500" fill="#EAF8FD"/>
+
+  <!-- КАМЫШИ -->
+  <g stroke="#2E7D32" stroke-width="9" fill="none" stroke-linecap="round">
+    <path d="M70 500 C 76 400 58 340 86 262"/>
+    <path d="M138 500 C 148 424 132 372 162 312"/>
+    <path d="M735 500 C 742 415 726 358 754 300"/>
+  </g>
+  <g fill="#7B4B2A" stroke="#4B3623" stroke-width="5">
+    <rect x="74" y="228" width="24" height="56" rx="12"/>
+    <rect x="748" y="266" width="24" height="54" rx="12"/>
+  </g>
+  <g fill="#3FA34D" stroke="#245B2A" stroke-width="6" stroke-linejoin="round">
+    <path d="M132 430 C 168 400 196 386 236 384 C 208 420 174 438 132 430 Z"/>
+    <path d="M690 470 C 654 442 626 430 588 428 C 616 462 650 480 690 470 Z"/>
+  </g>
+
+  <!-- ВОДА -->
+  <path d="M0 344 Q100 324 200 344 T400 344 T600 344 T800 344 L800 500 L0 500 Z" fill="#66C7E4"/>
+  <path d="M0 396 Q100 378 200 396 T400 396 T600 396 T800 396 L800 500 L0 500 Z" fill="#3FA9D6" opacity="0.85"/>
+
+  <!-- КУВШИНКА -->
+  <ellipse cx="676" cy="432" rx="74" ry="27" fill="#4CAF50" stroke="#245B2A" stroke-width="6"/>
+  <g transform="translate(654,404)">
+    <circle r="9" fill="#FFF3F6" stroke="#E7A6B8" stroke-width="3"/>
+    <circle cx="16" cy="6" r="9" fill="#FFF3F6" stroke="#E7A6B8" stroke-width="3"/>
+    <circle cx="8" cy="-10" r="9" fill="#FFF3F6" stroke="#E7A6B8" stroke-width="3"/>
+    <circle cx="8" cy="-1" r="6" fill="#FFD34E"/>
+  </g>
+
+  <!-- ВЫХУХОЛЬ -->
+  <g stroke="#4B3623" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- хвост -->
+    <path d="M566 336 C 636 358 686 336 744 372" fill="none" stroke-width="26" stroke="#8A6A4A"/>
+    <g stroke-width="5" stroke="#4B3623">
+      <path d="M736 360 L766 344"/>
+      <path d="M744 372 L776 366"/>
+      <path d="M738 384 L766 396"/>
+    </g>
+    <!-- тело -->
+    <ellipse cx="436" cy="312" rx="150" ry="92" fill="#9C7B57" transform="rotate(-5 436 312)"/>
+    <!-- лапа -->
+    <ellipse cx="372" cy="392" rx="46" ry="24" fill="#8A6A4A"/>
+    <!-- голова -->
+    <ellipse cx="278" cy="282" rx="82" ry="72" fill="#9C7B57"/>
+    <!-- ухо -->
+    <ellipse cx="326" cy="222" rx="22" ry="18" fill="#8A6A4A" stroke-width="6"/>
+    <ellipse cx="326" cy="224" rx="10" ry="8" fill="#5E4630" stroke="none"/>
+    <!-- хобот -->
+    <g transform="rotate(9 240 322)">
+      <rect x="122" y="303" width="136" height="40" rx="20" fill="#8A6A4A"/>
+      <circle cx="136" cy="323" r="14" fill="#3A2A1B" stroke-width="6"/>
+    </g>
+    <!-- глаз -->
+    <circle cx="292" cy="262" r="13" fill="#1E1712" stroke="none"/>
+    <circle cx="297" cy="257" r="4.5" fill="#FFFFFF" stroke="none"/>
+    <!-- усы -->
+    <g stroke="#3A2A1B" stroke-width="5" fill="none">
+      <path d="M206 336 C 176 352 156 366 142 384"/>
+      <path d="M212 346 C 188 370 174 388 166 408"/>
+      <path d="M214 318 C 188 310 168 304 150 302"/>
+    </g>
+    <!-- рот -->
+    <path d="M188 352 C 208 366 232 366 252 356" fill="none" stroke-width="6"/>
+  </g>
+
+  <!-- ПЕНА И ПУЗЫРЬКИ -->
+  <g fill="#FFFFFF" opacity="0.85">
+    <circle cx="148" cy="252" r="11"/>
+    <circle cx="188" cy="212" r="7"/>
+    <circle cx="120" cy="300" r="6"/>
+    <circle cx="560" cy="252" r="9"/>
+    <circle cx="616" cy="292" r="6"/>
+  </g>
+  <!-- брызги на лапе -->
+  <g stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.9">
+    <path d="M330 380 C 342 366 356 360 372 358"/>
+    <path d="M410 396 C 424 386 440 382 456 384"/>
+  </g>
+</svg>

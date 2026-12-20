@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Русская выхухоль">
+  <!-- голова выхухоли: коричневый шар, длинный хоботок, усы -->
+  <g stroke="#2B2118" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- уши -->
+    <circle cx="30" cy="26" r="12" fill="#9C7B57"/>
+    <circle cx="66" cy="24" r="12" fill="#9C7B57"/>
+    <!-- голова -->
+    <circle cx="48" cy="52" r="34" fill="#9C7B57"/>
+    <!-- хоботок -->
+    <path d="M18 58 C 8 64 6 72 12 78 C 18 84 30 82 34 74" fill="#8A6A4A"/>
+    <circle cx="14" cy="76" r="4" fill="#2B2118" stroke="none"/>
+    <!-- глаза -->
+    <circle cx="44" cy="44" r="7" fill="#2B2118" stroke="none"/>
+    <circle cx="66" cy="44" r="7" fill="#2B2118" stroke="none"/>
+    <circle cx="46" cy="41" r="2.5" fill="#FFFFFF" stroke="none"/>
+    <circle cx="68" cy="41" r="2.5" fill="#FFFFFF" stroke="none"/>
+    <!-- усы -->
+    <g stroke-width="4" fill="none">
+      <path d="M24 66 C 14 72 8 78 6 86"/>
+      <path d="M28 72 C 22 80 20 86 20 92"/>
+    </g>
+    <!-- улыбка -->
+    <path d="M44 68 C 50 74 58 74 64 68" fill="none" stroke-width="5"/>
+  </g>
+</svg>
